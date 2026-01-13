@@ -1,0 +1,140 @@
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/xHeptc/Kavo-UI-Library/main/source.lua"))()
+local Window = Library.CreateLib("xuu script", "Crimson")
+
+-- Main
+local Main = Window:NewTab("Main")
+local MainSection = Main:NewSection("Local Humanoid")
+MainSection:NewLabel("Speed & Jumpower :D also hi ")
+
+MainSection:NewSlider("Set Walkspeed", "set your local humanoid walkspeed", 500, 0, function(s) -- 500 (MaxValue) | 0 (MinValue)
+    game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = s
+end)
+
+MainSection:NewSlider("Set JumpPower", "set your local humanoid jump power", 500, 0, function(s)
+    local humanoid = game.Players.LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+    if humanoid then
+        humanoid.JumpPower = s
+    end
+end)
+
+MainSection:NewSlider("Commit Suicide(health slider patched for health > 100)", "set your local humanoid player health", 500, 0, function(s) -- 500 (MaxValue) | 0 (MinValue)
+    game.Players.LocalPlayer.Character.Humanoid.Health = s
+    game.player.LocalPlayer.Character.Humanoid.Health.MaxValue = 500
+end)
+
+MainSection:NewButton("Infinite Jump", "Allows you to jump endlessly lol", function()
+    local UserInputService = game:GetService("UserInputService")
+    local player = game.Players.LocalPlayer
+    local character = player.Character or player.CharacterAdded:Wait()
+    local humanoid = character:WaitForChild("Humanoid")
+
+    -- Connect jump request
+    UserInputService.JumpRequest:Connect(function()
+        if humanoid then
+            humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+        end
+    end)
+end)
+
+MainSection:NewButton("Invisible", "Makes your character invisible", function()
+    local player = game.Players.LocalPlayer
+    local character = player.Character or player.CharacterAdded:Wait()
+
+    for _, part in ipairs(character:GetDescendants()) do
+        if part:IsA("BasePart") then
+            part.Transparency = 1
+        elseif part:IsA("Decal") then
+            part.Transparency = 1
+        end
+    end
+end)
+
+MainSection:NewButton("Visible", "Makes your character invisible", function()
+    local player = game.Players.LocalPlayer
+    local character = player.Character or player.CharacterAdded:Wait()
+
+    for _, part in ipairs(character:GetDescendants()) do
+        if part:IsA("BasePart") then
+            part.Transparency = 0
+        elseif part:IsA("Decal") then
+            part.Transparency = 0
+        end
+    end
+end)
+
+MainSection:NewButton("Kill All (including u)", "Kills everyone", function()
+  local Players = game:GetService("Players")
+
+for _, player in ipairs(Players:GetPlayers()) do
+    if player.Character and player.Character:FindFirstChild("Humanoid") then
+        player.Character.Humanoid:TakeDamage(100)
+    end
+end
+end)
+
+
+
+
+MainSection:NewButton("GodLike Mode", "Keeps your health at 100", function()
+    local humanoid = game.Players.LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+    if humanoid then
+        -- Connect to health changes
+        humanoid:GetPropertyChangedSignal("Health"):Connect(function()
+            if humanoid.Health < 100 then
+                humanoid.Health = 100
+            end
+        end)
+    end
+end)
+
+
+local Esp = Window:NewTab("Esp")
+local Esp = Esp:NewSection("Esps & wallhacks")
+Esp:NewLabel("esp & wallhacks :D also hi azaan :o")
+-- wall hack
+Esp:NewButton("ESP (See Players)", "Lets you see other players through walls", function()
+    local player = game.Players.LocalPlayer
+
+    -- Loop through all other players
+    for _, otherPlayer in ipairs(game.Players:GetPlayers()) do
+        if otherPlayer ~= player then
+            local character = otherPlayer.Character
+            if character then
+                -- Add a Highlight if not already present
+                if not character:FindFirstChild("ESPHighlight") then
+                    local highlight = Instance.new("Highlight")
+                    highlight.Name = "ESPHighlight"
+                    highlight.FillTransparency = 0.7
+                    highlight.OutlineTransparency = 0
+                    highlight.FillColor = Color3.fromRGB(0, 255, 0) -- green glow
+                    highlight.OutlineColor = Color3.fromRGB(255, 255, 255)
+                    highlight.Parent = character
+                end
+            end
+        end
+    end
+
+    -- Keep updating when new players join
+    game.Players.PlayerAdded:Connect(function(newPlayer)
+        newPlayer.CharacterAdded:Connect(function(character)
+            if not character:FindFirstChild("ESPHighlight") then
+                local highlight = Instance.new("Highlight")
+                highlight.Name = "ESPHighlight"
+                highlight.FillTransparency = 0.7
+                highlight.OutlineTransparency = 0
+                highlight.FillColor = Color3.fromRGB(0, 255, 0)
+                highlight.OutlineColor = Color3.fromRGB(255, 255, 255)
+                highlight.Parent = character
+            end
+        end)
+    end)
+end)
+
+
+local Sab = Window:NewTab("Sab")
+local Sab = Sab:NewSection("Steal a brainrot")
+Sab:NewButton("Strawberry elephant(patched)", "Spawn a strawberry elephant", function()
+    print("Clicked")
+end)
+
+-- azaan you better fucking use this shit
